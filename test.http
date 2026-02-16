@@ -1,0 +1,22 @@
+### 1. Health Check
+GET http://localhost:3000/health
+
+### 2. Chat with Agent (First Request - Slow)
+# This should take about 5-10 seconds as the Agent retrieves and thinks.
+POST http://localhost:3000/api/chat
+Content-Type: application/json
+
+{
+  "query": "What is the revenue growth for Q3 2024 based on the documents?",
+  "history": []
+}
+
+### 3. Chat with Agent (Second Request - Fast)
+# This should take <50ms because it hits the Redis Semantic Cache.
+POST http://localhost:3000/api/chat
+Content-Type: application/json
+
+{
+  "query": "What is the revenue growth for Q3 2024 based on the documents?",
+  "history": []
+}
